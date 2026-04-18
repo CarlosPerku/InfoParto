@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика пологів та План / Guía y Plan de Parto</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            background-color: #fdfdfd;
+            transition: all 0.3s ease;
+        }
+
+        /* Control de Idiomas */
+        body.lang-uk .es { display: none !important; }
+        body.lang-es .uk { display: none !important; }
+
+        /* Selector de Idioma */
+        .lang-selector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            background-color: #ecf0f1;
+            border-radius: 30px;
+            padding: 5px;
+            width: max-content;
+            margin-left: auto;
+            margin-right: auto;
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .lang-btn {
+            background: none;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #7f8c8d;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        .lang-btn.active {
+            background-color: #3498db;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Sistema de Pestañas (Tabs) */
+        .tabs-container {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #bdc3c7;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .tab-btn {
+            background-color: #f1f2f6;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #7f8c8d;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+        }
+        .tab-btn:hover {
+            background-color: #e0e0e0;
+        }
+        .tab-btn.active {
+            background-color: #2c3e50;
+            color: white;
+            border-bottom: 2px solid #2c3e50;
+            margin-bottom: -2px;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 40px; border-bottom: 2px solid #ecf0f1; padding-bottom: 5px; }
+        h3 { color: #34495e; margin-top: 30px; }
+        p { margin-bottom: 15px; font-size: 1.05em; text-align: justify; }
+        ul.doc-list { margin-bottom: 20px; font-size: 1.05em; }
+        ul.doc-list li { margin-bottom: 8px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td { padding: 15px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
+        th { background-color: #34495e; color: #ffffff; font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+
+        .highlight-natural { background-color: #e8f5e9; }
+        .highlight-natural td:first-child { border-left: 5px solid #2ecc71; font-weight: bold; color: #27ae60; }
+
+        .official-doc-container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+            margin-bottom: 40px;
+        }
+
+        .doc-section-title {
+            background-color: #f1f2f6;
+            padding: 10px 15px;
+            border-left: 5px solid #3498db;
+            color: #2c3e50;
+            margin-top: 40px;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #bdc3c7;
+        }
+        @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+        .form-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-top: 4px solid #3498db;
+        }
+        .checkbox-group {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 5px;
+            margin-right: 12px;
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+        .checkbox-group label { cursor: pointer; font-size: 1.05em; }
+        .text-input { width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; }
+
+        .sources-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 0 8px 8px 0;
+        }
+        .sources-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .sources-list li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body class="lang-uk">
+
+    <div class="lang-selector">
+        <button id="btn-uk" class="lang-btn active" onclick="setLanguage('uk')">🇺🇦 Українська</button>
+        <button id="btn-es" class="lang-btn" onclick="setLanguage('es')">🇪🇸 Español</button>
+    </div>
+
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="switchTab(event, 'guia-tab')">
+            <span class="uk">📚 Гід з підготовки</span>
+            <span class="es">📚 Guía de Preparación</span>
+        </button>
+        <button class="tab-btn" onclick="switchTab(event, 'plan-tab')">
+            <span class="uk">📝 Офіційний план пологів (SERGAS)</span>
+            <span class="es">📝 Plan de Parto Oficial (SERGAS)</span>
+        </button>
+    </div>
+
+    <div id="guia-tab" class="tab-content active">
+        <h1>
+            <span class="uk">Медичні дані щодо розродження</span>
+            <span class="es">Datos médicos sobre el parto</span>
+        </h1>
+        <p>
+            <span class="uk">Згідно зі статистикою, природні пологи є найбільш безпечним та фізіологічно сприятливим варіантом, оскільки вони сприяють швидшому відновленню матері та природній адаптації дитини до навколишнього середовища. Хірургічні втручання (кесарів розтин) є необхідними медичними процедурами для складних випадків, тому їхня статистика включає ризики, пов'язані із самою операцією.</span>
+            <span class="es">Según las estadísticas, el parto natural es la opción más segura y fisiológicamente favorable, ya que facilita una recuperación más rápida para la madre y la adaptación natural del bebé al entorno. Las intervenciones quirúrgicas (cesárea) son procedimientos médicos necesarios para casos complejos, por lo que sus estadísticas incluyen los riesgos asociados con la cirugía en sí.</span>
+        </p>
+
+        <h2>
+            <span class="uk">1. Статистика за типом пологів</span>
+            <span class="es">1. Estadística por tipo de parto</span>
+        </h2>
+        <table>
+            <thead>
+                <tr>
+                    <th><span class="uk">Тип пологів</span><span class="es">Tipo de Parto</span></th>
+                    <th><span class="uk">Материнська смертність (на 100 000)</span><span class="es">Mortalidad Materna (por 100k)</span></th>
+                    <th><span class="uk">Переваги та ускладнення (Мати)</span><span class="es">Ventajas y Complicaciones (Madre)</span></th>
+                    <th><span class="uk">Ризик для дитини</span><span class="es">Riesgo para el Bebé</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-natural">
+                    <td><span class="uk">Природні пологи</span><span class="es">Parto Natural</span></td>
+                    <td><strong>4 - 7</strong></td>
+                    <td><span class="uk"><strong>Найбезпечніший вибір:</strong> швидке відновлення, мінімальний ризик інфекцій та ускладнень.</span><span class="es"><strong>Opción más segura:</strong> recuperación rápida, mínimo riesgo de infecciones y complicaciones.</span></td>
+                    <td><span class="uk"><strong>Найнижчий ризик:</strong> природна стимуляція дихання під час проходження пологовими шляхами.</span><span class="es"><strong>Menor riesgo:</strong> estimulación natural de la respiración al pasar por el canal de parto.</span></td>
+                </tr>
+                <tr>
+                    <td><span class="uk">Кесарів розтин (Епідуральна анестезія)</span><span class="es">Cesárea (Epidural)</span></td>
+                    <td>13 - 20</td>
+                    <td><span class="uk">Триваліше відновлення, ризик інфекцій (20%), утворення тромбів.</span><span class="es">Recuperación más lenta, riesgo de infecciones (20%), formación de coágulos.</span></td>
+                    <td><span class="uk">Транзиторна тахіпное (затримка рідини в легенях).</span><span class="es">Taquipnea transitoria (retención de líquido pulmonar).</span></td>
+                </tr>
+                <tr>
+                    <td><span class="uk">Кесарів розтин (Загальний наркоз)</span><span class="es">Cesárea (Sedación Total)</span></td>
+                    <td>30 - 50*</td>
+                    <td><span class="uk">Найвищий ризик ускладнень від анестезії, сильна кровотеча.</span><span class="es">Mayor riesgo de complicaciones anestésicas, hemorragia severa.</span></td>
+                    <td><span class="uk">Вплив медикаментів, тимчасова сонливість, нижча оцінка за шкалою Апгар.</span><span class="es">Efecto de los fármacos, somnolencia temporal, menor puntuación de Apgar.</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>
+            <span class="uk">2. Міжнародне порівняння</span>
+            <span class="es">2. Comparativa Internacional</span>
+        </h2>
+        <table>
+            <thead>
+                <tr>
+                    <th><span class="uk">Країна</span><span class="es">País</span></th>
+                    <th><span class="uk">Материнська смертність (на 100 тис.)</span><span class="es">Mortalidad Materna (por 100k)</span></th>
+                    <th><span class="uk">Дитяча смертність (на 1 тис.)</span><span class="es">Mortalidad Infantil (por 1k)</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="uk"><strong>Іспанія</strong></span><span class="es"><strong>España</strong></span></td><td>~3 - 5</td><td>2.5</td></tr>
+                <tr><td><span class="uk"><strong>Україна</strong></span><span class="es"><strong>Ucrania</strong></span></td><td>25.9</td><td>4.7</td></tr>
+                <tr><td><span class="uk"><strong>США</strong></span><span class="es"><strong>EE. UU.</strong></span></td><td>23.8</td><td>5.4</td></tr>
+                <tr><td><span class="uk"><strong>Мексика</strong></span><span class="es"><strong>México</strong></span></td><td>44.1</td><td>11.0</td></tr>
+                <tr><td><span class="uk"><strong>Середній світовий показник</strong></span><span class="es"><strong>Media Global</strong></span></td><td>190.0</td><td>27.0</td></tr>
+            </tbody>
+        </table>
+
+        <h2>
+            <span class="uk">3. План дій за 1 місяць до пологів</span>
+            <span class="es">3. Plan de acción a 1 mes del parto</span>
+        </h2>
+        <p>
+            <span class="uk">За 4 тижні до пологів головна мета — не сила м'язів, а <strong>еластичність, рухливість та ментальна підготовка</strong>.</span>
+            <span class="es">A falta de 4 semanas, el objetivo ya no es la fuerza muscular, sino ganar <strong>elasticidad, movilidad y preparación mental</strong>.</span>
+        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th><span class="uk">Дія</span><span class="es">Acción</span></th>
+                    <th><span class="uk">Що робити?</span><span class="es">¿Qué hacer?</span></th>
+                    <th><span class="uk">Головна користь</span><span class="es">Beneficio principal</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="uk"><strong>1. Масаж промежини</strong></span><span class="es"><strong>1. Masaje Perineal</strong></span></td>
+                    <td><span class="uk">5-10 хв/день з натуральною олією.</span><span class="es">5-10 min/día con aceite natural.</span></td>
+                    <td><span class="uk">Надає еластичність тканинам для запобігання розривам.</span><span class="es">Da elasticidad al tejido para prevenir desgarros.</span></td>
+                </tr>
+                <tr>
+                    <td><span class="uk"><strong>2. Рухливість з фітболом</strong></span><span class="es"><strong>2. Movilidad con Fitball</strong></span></td>
+                    <td><span class="uk">Кругові рухи та "вісімки" тазом.</span><span class="es">Hacer círculos y "ochos" con la cadera.</span></td>
+                    <td><span class="uk">Допомагає дитині опуститися в таз та полегшує перейми.</span><span class="es">Ayuda a encajar al bebé y facilita el manejo de las contracciones.</span></td>
+                </tr>
+                <tr>
+                    <td><span class="uk"><strong>3. Дихання та розслаблення</strong></span><span class="es"><strong>3. Respiración y Relajación</strong></span></td>
+                    <td><span class="uk">Черевне дихання та свідоме розслаблення щелепи.</span><span class="es">Respiración abdominal y relajación consciente de la mandíbula.</span></td>
+                    <td><span class="uk">Уникає паніки. Розслаблена щелепа знімає напругу з тазового дна.</span><span class="es">Evita el pánico. Una mandíbula relajada destensa el suelo pélvico.</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>
+            <span class="uk">4. Подолання страхів: Міфи проти Реальності</span>
+            <span class="es">4. Superando miedos: Mitos vs Realidad</span>
+        </h2>
+        <table>
+            <thead>
+                <tr>
+                    <th><span class="uk">Страх / Побоювання</span><span class="es">Miedo / Temor</span></th>
+                    <th><span class="uk">Реальність та медичний протокол</span><span class="es">Realidad y Protocolo Médico</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="uk"><strong>Епізіотомія (розріз)</strong></span><span class="es"><strong>La episiotomía (corte)</strong></span></td>
+                    <td><span class="uk">В Іспанії розріз <strong>НЕ роблять рутинно</strong>. Природний розрив зазвичай невеликий і загоюється набагато краще.</span><span class="es">En España <strong>NO se corta por rutina</strong>. Un desgarro natural suele ser pequeño y cura mucho mejor.</span></td>
+                </tr>
+                <tr>
+                    <td><span class="uk"><strong>Виділення калу під час потуг</strong></span><span class="es"><strong>Hacerse de vientre</strong></span></td>
+                    <td><span class="uk">Це фізіологічна ознака того, що ви тужитесь у правильному напрямку. Акушерки миттєво і непомітно прибирають усе.</span><span class="es">Es la señal fisiológica de que empujas en la dirección correcta. Las matronas limpian todo al instante y con total discreción.</span></td>
+                </tr>
+                <tr>
+                    <td><span class="uk"><strong>"Я занадто маленька"</strong></span><span class="es"><strong>"Soy muy pequeña"</strong></span></td>
+                    <td><span class="uk">Тіло виробляє гормон <em>релаксин</em>, який розширює кістки тазу. Природа все передбачила.</span><span class="es">El cuerpo produce la hormona <em>relaxina</em>, que expande los huesos de la pelvis. La naturaleza lo tiene previsto.</span></td>
+                </tr>
+                <tr>
+                    <td><span class="uk"><strong>Епідуральна анестезія</strong></span><span class="es"><strong>La epidural</strong></span></td>
+                    <td><span class="uk">Ви не відчуватимете болю, але монітори покажуть акушерці кожну перейму. Вона казатиме: <em>"Зараз іде перейма, тужися!"</em>.</span><span class="es">No sentirás dolor, pero los monitores le mostrarán cada contracción a la matrona. Ella te dirá: <em>"¡Viene contracción, empuja!"</em>.</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>
+            <span class="uk">5. Крок за кроком: Що відбуватиметься в лікарні</span>
+            <span class="es">5. Paso a paso: Qué pasará en el hospital</span>
+        </h2>
+        <table>
+            <thead>
+                <tr>
+                    <th><span class="uk">Етап</span><span class="es">Fase</span></th>
+                    <th><span class="uk">Опис процесу</span><span class="es">Descripción del proceso</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Прибуття / Llegada</strong></td>
+                    <td><span class="uk">Вас оглянуть в екстреному відділенні, підключать датчики для прослуховування серцебиття дитини і перевірять розкриття.</span><span class="es">Os revisarán en urgencias, pondrán monitores para escuchar el corazón del bebé y medirán tu dilatación.</span></td>
+                </tr>
+                <tr>
+                    <td><strong>2. Розкриття / Dilatación</strong></td>
+                    <td><span class="uk">Вас переведуть в окрему палату. Коли розкриття досягне 3-4 см, ви зможете попросити епідуральну анестезію.</span><span class="es">Iréis a una sala individual. Cuando llegues a 3-4 cm de dilatación, podrás pedir la epidural.</span></td>
+                </tr>
+                <tr>
+                    <td><strong>3. Пологи / El Parto</strong></td>
+                    <td><span class="uk">Коли розкриття буде повним (10 см), почнеться етап потуг. Акушерка та ваш партнер будуть допомагати вам.</span><span class="es">Con dilatación completa (10 cm), empieza el expulsivo. La matrona y tu pareja te guiarán.</span></td>
+                </tr>
+                <tr>
+                    <td><strong>4. Шкіра до шкіри / Piel con piel</strong></td>
+                    <td><span class="uk">Як тільки дитина народиться, її одразу покладуть вам на груди.</span><span class="es">En cuanto nazca, pondrán al bebé directo en tu pecho.</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>
+            <span class="uk">6. Розширений словник для пологового будинку</span>
+            <span class="es">6. Diccionario extendido para el paritorio</span>
+        </h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Español</th>
+                    <th>Українська</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-natural"><td colspan="2" style="text-align: center; border-left: none;"><strong>Інструкції акушерки / Instrucciones de la matrona</strong></td></tr>
+                <tr><td><strong>¡Empuja ahora!</strong></td><td>Тисни зараз! (Тужся!)</td></tr>
+                <tr><td><strong>Para / No empujes más</strong></td><td>Стій / Більше не тисни</td></tr>
+                <tr><td><strong>Respira hondo</strong></td><td>Дихай глибоко</td></tr>
+                <tr><td><strong>Suelta el aire despacio</strong></td><td>Видихай повільно</td></tr>
+                <tr><td><strong>Ponte de lado</strong></td><td>Ляж на бік</td></tr>
+                <tr><td><strong>Abre las piernas</strong></td><td>Розведи ноги</td></tr>
+                <tr class="highlight-natural"><td colspan="2" style="text-align: center; border-left: none;"><strong>Для породіллі / Para comunicar tus necesidades</strong></td></tr>
+                <tr><td><strong>Tengo dolor</strong></td><td>Мені боляче</td></tr>
+                <tr><td><strong>Quiero la epidural</strong></td><td>Я хочу епідуральну анестезію</td></tr>
+                <tr><td><strong>Siento mucha presión</strong></td><td>Я відчуваю сильний тиск</td></tr>
+                <tr><td><strong>Me mareo</strong></td><td>Мені паморочиться в голові</td></tr>
+                <tr><td><strong>Tengo sed / Quiero agua</strong></td><td>Я хочу пити / Дайте води</td></tr>
+                <tr class="highlight-natural"><td colspan="2" style="text-align: center; border-left: none;"><strong>Медичні терміни / Términos médicos</strong></td></tr>
+                <tr><td><strong>Contracción</strong></td><td>Перейма</td></tr>
+                <tr><td><strong>Latidos del bebé</strong></td><td>Серцебиття дитини</td></tr>
+                <tr><td><strong>Dilatación</strong></td><td>Розкриття шийки матки</td></tr>
+                <tr><td><strong>Todo va muy bien</strong></td><td>Все йде дуже добре (найголовніша фраза!)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="plan-tab" class="tab-content">
+        <div class="official-doc-container">
+
+            <h1 style="border-bottom:none; text-align:center; margin-bottom: 0;">
+                <span class="uk">План пологів та народження</span>
+                <span class="es">Plan de Parto y Nacimiento</span>
+            </h1>
+            <p style="text-align:center; color:#7f8c8d; margin-top: 0;">SERGAS (Servizo Galego de Saúde)</p>
+
+            <p>
+                <span class="uk">Цей план пологів та народження є документом, за допомогою якого вагітна жінка може письмово висловити свої побажання, потреби, вподобання та очікування щодо процесу пологів та народження її дитини.</span>
+                <span class="es">Este plan de parto y nacimiento es un documento a través del cual la mujer embarazada puede manifestar por escrito sus deseos, necesidades, preferencias y expectativas en relación a su trabajo de parto y al nacimiento de su bebé.</span>
+            </p>
+            <p>
+                <span class="uk">У цьому документі не розглядається можливість вибору практик, які наразі не рекомендовані науково обґрунтованою медициною, оскільки вони є непотрібними або шкідливими під час нормальних пологів.</span>
+                <span class="es">En este documento no se contempla la posibilidad de elección de prácticas no aconsejadas actualmente por la evidencia científica por ser innecesarias o perjudiciales en el curso de un parto normal.</span>
+            </p>
+            <p>
+                <span class="uk">З цієї причини стисло надається інформація про належні практики допомоги при пологах та народженні, що містяться в рекомендаціях Стратегії догляду за нормальними пологами, в Національній стратегії сексуального та репродуктивного здоров'я та в клінічних настановах Міністерства охорони здоров'я. Також радимо прочитати "Посібник для вагітних жінок, майбутніх батьків, а також їхніх супроводжуючих та родичів" Міністерства охорони здоров'я.</span>
+                <span class="es">Por este motivo, se informa, de forma resumida, sobre las prácticas adecuadas para la asistencia al parto y nacimiento recogidas en las recomendaciones de la Estrategia de atención al parto normal, en la Estrategia nacional de salud sexual y reproductiva y en la guía de práctica clínica sobre la atención al parto normal del Ministerio de Sanidad. Aconsejamos también la lectura de la Guía dirigida a mujeres embarazadas, a futuros padres, así como a sus acompañantes y familiares.</span>
+            </p>
+            <p>
+                <span class="uk">Вагітна жінка може використовувати цей документ з метою висвітлення того, що вона вважає важливим у досвіді народження свого сина чи дочки, повідомляючи про свої бажання та очікування у зв'язку з розвитком цих життєво важливих подій.</span>
+                <span class="es">La mujer embarazada puede utilizar este documento con la intención de poner de manifiesto lo que considera importante en la vivencia del nacimiento de su hijo o hija, comunicando sus deseos y expectativas en relación con el desarrollo de estos acontecimientos vitales.</span>
+            </p>
+            <p>
+                <span class="uk">Виконання очікувань кожної жінки, відчуття залученості, можливість приймати рішення та зберігати контроль над процесом пологів є факторами, що пов'язані із задоволенням. Важливо, щоб професіонали знали про ці очікування, висловлені усно або в плані пологів, щоб задовольнити їх настільки, наскільки це можливо, і щоб шляхом процесу спілкування та емоційної підтримки сприяти, за необхідності, зменшенню розбіжностей, які можуть виникнути між очікуваннями та конкретним перебігом кожних пологів.</span>
+                <span class="es">El cumplimiento de las expectativas de cada mujer, el sentirse implicada, poder decidir y mantener el control sobre el proceso del parto son factores que se relacionan con la satisfacción. Es importante que los profesionales conozcan esas expectativas, expresadas verbalmente o en un plan de parto, para satisfacerlas en la medida de lo posible y para, mediante un proceso de comunicación y de soporte emocional contribuir, cuando sea necesario, a limitar el desajuste que puede producirse entre las expectativas y el desarrollo concreto de cada parto.</span>
+            </p>
+            <p>
+                <span class="uk">Таким чином, це сприяє відносинам довіри та комунікації між користувачами та надавачами послуг під час вагітності та пологів, а також сприяє та полегшує прийняття обґрунтованих рішень вагітною жінкою. Важливо, щоб жінка також відвідувала заняття з підготовки до материнства, оскільки цей документ не замінює інформацію, що надається медичним персоналом, який спостерігає за нею під час вагітності.</span>
+                <span class="es">Por lo tanto, facilita la relación de confianza y comunicación entre las usuarias y los proveedores de cuidados durante el embarazo y el parto, y a la vez promueve y facilita la toma de decisiones informadas por parte de la mujer embarazada. Es importante que la mujer asista igualmente a las sesiones de educación maternal prenatales, porque este documento no sustituye la información proporcionada por el equipo profesional que la atiende durante el embarazo.</span>
+            </p>
+            <p>
+                <span class="uk">Галісійська служба охорони здоров'я (SERGAS) пропонує всім вагітним жінкам цей зразок, щоб ним могли користуватися всі жінки, які цього бажають, і щоб медичний персонал мав документ, який можна запропонувати вагітним. Для цього жінки отримають всю необхідну інформацію та поради від акушерки, відповідальної за ведення вагітності, та інших фахівців свого медичного центру.</span>
+                <span class="es">El Servizo Galego de Saúde ofrece a todas las mujeres embarazadas este modelo para que lo puedan usar todas las mujeres que así lo deseen y para que las personas que trabajan dentro del Servizo Galego de Saúde tengan un documento que puedan ofertar a las gestantes. Para ello, las mujeres contarán con toda la información y asesoramiento que precisen por parte de la matrona responsable del seguimiento del embarazo y resto de profesionales de su centro de salud.</span>
+            </p>
+            <p>
+                <span class="uk">Якщо вагітна жінка не бажає використовувати цей документ і вважає за краще скласти та подати інший зразок, він буде врахований, за умови, що він відповідає як мінімум таким умовам:</span>
+                <span class="es">Si una mujer embarazada no desea utilizar este documento que le oferta la Administración sanitaria y prefiere redactar y presentar otro modelo, éste será tenido en cuenta siempre y cuando cumpla como mínimo las siguientes condiciones:</span>
+            </p>
+            <ul class="doc-list">
+                <li><span class="uk">Щоб він був сумісний з поточним переліком послуг SERGAS.</span><span class="es">Que sea compatible con la actual oferta de prestaciones del Servizo Galego de Saúde.</span></li>
+                <li><span class="uk">Щоб аспекти, відображені в ньому, не суперечили наявним науковим даним.</span><span class="es">Que los aspectos recogidos en el mismo no contradigan la evidencia científica disponible.</span></li>
+                <li><span class="uk">Щоб він не становив ризику для здоров'я матері або дитини.</span><span class="es">Que no suponga un riesgo para la salud de la madre o del bebé.</span></li>
+                <li><span class="uk">Щоб не було порушення індивідуальних або колективних прав відповідно до чинного законодавства.</span><span class="es">Que no exista vulneración de los derechos individuales o colectivos de acuerdo a la legislación vigente.</span></li>
+            </ul>
+            <p>
+                <span class="uk">Вважається, що ідеальний час для його складання - між 28 і 32 тижнями вагітності. Під час візиту на 28-му тижні акушерка запитає вагітну про її намір заповнити або подати план пологів. У разі позитивної відповіді, якщо жінка не знайома з цим документом, він буде їй представлений, і буде пояснено його мету та зміст. Після того, як вона спокійно його прочитає, вона може заповнювати відповідні опції, і під час наступного пренатального візиту, на 32-му тижні вагітності, акушерка вирішить будь-які сумніви вагітної та проконсультує її щодо плану пологів.</span>
+                <span class="es">Se considera que el momento ideal para su elaboración es entre las 28 e 32 semanas de gestación. En la visita de las 28 semanas, la matrona preguntará a la gestante sobre su intención de cumplimentar o presentar un plan de parto y nacimiento. En caso afirmativo, si la mujer no conoce este documento, se le presentará y se le explicará su finalidad y contenido. Una vez lo ha leído con tranquilidad, puede ir cumplimentando las opciones que considere oportunas y en la siguiente visita prenatal, a las 32 semanas de gestación, la matrona resolverá las dudas que presente la gestante y le asesorará acerca del plan de parto que desea que se tenga en cuenta para el momento del parto/nacimiento.</span>
+            </p>
+            <p>
+                <span class="uk">Під час наступного візиту, на 36-38 тижні вагітності, акушерка разом із вагітною перегляне план пологів на випадок будь-яких змін чи сумнівів і зробить запис у медичній карті, що жінка заповнила цей документ, щоб його врахували інші фахівці.</span>
+                <span class="es">En la siguiente visita, a las 36-38 semanas de gestación la matrona revisará el plan de parto y nacimiento conjuntamente con la gestante por si hay algún cambio o duda y anotará, en el libro de salud de la embarazada y en la historia clínica, que la mujer ha cumplimentado este documento para que sea tenido en cuenta por el resto de profesionales.</span>
+            </p>
+            <p>
+                <span class="uk">У момент надходження жінки до лікарні через активну пологову діяльність акушерка перевірить наявність плану пологів і перегляне його разом із вагітною та її партнером або супроводжуючим, на випадок необхідності роз'яснити будь-які сумніви, вносячи зміни та оновлення за потреби, фіксуючи це в документі та реєструючи в медичній карті.</span>
+                <span class="es">En el momento en el que la mujer ingresa en el hospital por trabajo activo de parto, la matrona comprobará la existencia del plan de parto/nacimiento y lo revisará conjuntamente con la gestante y su pareja o acompañante, por si necesitan aclarar alguna duda, modificando y actualizando lo que sea necesario, haciéndolo constar en este documento y registrándolo en la historia clínica.</span>
+            </p>
+            <p>
+                <span class="uk">Щоб полегшити бачення основних аспектів, які містить план пологів, пропонується перенести їх на "аркуш реєстрації плану пологів та народження", який буде додано до медичної карти жінки, у електронному або паперовому форматі, щоб він був доступним для фахівців, які надаватимуть допомогу жінці та дитині під час пологів.</span>
+                <span class="es">Para facilitar la visión de los principales aspectos que recoge el plan de parto y nacimiento, se sugiere que estos se trasladen a una "hoja de registro del plan de parto y nacimiento" que se adjuntará a la historia clínica de la mujer, ya sea en formato electrónico o en papel, para que esté accesible a lo/as profesionales que atiendan a la mujer y al bebé durante el parto y nacimiento.</span>
+            </p>
+            <p>
+                <span class="uk">Коли жінка та її дитина перебуватимуть у відділенні госпіталізації, медична сестра, відповідальна за догляд, також повинна переглянути цей документ та обговорити з матір'ю та її партнером аспекти, які вона вважає важливими, або будь-які сумніви щодо її догляду чи догляду за дитиною.</span>
+                <span class="es">Una vez que la mujer y su bebé están en la planta de hospitalización, el profesional de enfermería responsable de su cuidado también debe revisar este documento y comentar con la madre y su pareja o acompañante aquellos aspectos que considere relevantes o cualquier duda planteada respecto a su cuidado o al del bebé.</span>
+            </p>
+            <p>
+                <span class="uk">Вагітна повинна враховувати, що цей план складається для застосування під час нормальних пологів і спрямований на всіх жінок, а також на їх різні ситуації. Він не має на меті планувати перебіг пологів та народження. Протягом усього періоду перебування жінки в лікарні, у разі виникнення клінічної ситуації, яка потребує дій, відмінних від висловлених жінкою в цьому документі, її буде проінформовано про обставини, і після її згоди буде виконано необхідні дії для вирішення цієї ситуації та гарантування її здоров'я та здоров'я дитини.</span>
+                <span class="es">La gestante debe tener en cuenta que este plan se elabora para ser aplicado en el desarrollo de un parto normal y está dirigido a todas y cada una de las mujeres así como sus diferentes situaciones. No tiene como objetivo planificar el desarrollo del parto y nacimiento. A lo largo de todo el periodo de hospitalización de la mujer, en caso de que se produzca una situación clínica que precise de una actuación diferente a la expresada por la mujer en este documento, se le informará de las circunstancias que la motiven y tras su consentimiento, se realizará la actuación indicada y oportuna para resolver esa situación clínica y así garantizar su salud y la de su bebé.</span>
+            </p>
+            <p>
+                <span class="uk">При виписці з лікарні оригінальний документ плану пологів має бути переданий жінці, а в медичній карті залишається лише аркуш реєстрації (у разі відсутності електронної реєстрації). Всі особи, які супроводжують вагітну жінку та її партнера в цьому процесі, сподіваються та бажають, щоб він відбувся відповідно до її очікувань та мав позитивний і задовільний досвід.</span>
+                <span class="es">Al alta hospitalaria, el documento original de plan de parto y nacimiento deberá ser entregado a la usuaria, permaneciendo en la historia clínica solo la hoja de registro en el caso de no disponer de registro electrónico. Todas las personas que de una forma u otra acompañan a la mujer embarazada y a su pareja o acompañante en este proceso, esperan y desean que éste se desarrolle de acuerdo con sus expectativas y tenga una vivencia positiva y satisfactoria.</span>
+            </p>
+
+            <div class="doc-section-title">
+                <span class="uk">1. ПРИБУТТЯ ДО ЛІКАРНІ</span>
+                <span class="es">1. LLEGADA AL HOSPITAL</span>
+            </div>
+            <p>
+                <span class="uk">У момент надходження до лікарні важливо пам'ятати, що вагітна не є пацієнткою, вона не хвора і перебуває в момент особливої емоційної вразливості. Тому буде забезпечено дотримання приватності та сприятиметься безперервному перебуванню з нею обраної нею особи, за винятком обґрунтованих клінічних обставин, які цьому перешкоджають.</span>
+                <span class="es">En el momento de la admisión en el hospital es importante recordar que la gestante no es una paciente, no está enferma y se encuentra en un momento de especial vulnerabilidad emocional. Por ello, se procurará mantener la intimidad y se favorecerá que permanezca acompañada de forma ininterrumpida por la persona de su elección, salvo circunstancia clínica justificada que lo impida.</span>
+            </p>
+            <h3>
+                <span class="uk">СУПРОВІД: АКТИВНА УЧАСТЬ ПАРТНЕРА/СУПРОВОДЖУЮЧОГО</span>
+                <span class="es">ACOMPAÑAMIENTO: PARTICIPACIÓN ACTIVA DE LA PAREJA/ACOMPAÑANTE</span>
+            </h3>
+            <p>
+                <span class="uk">Рекомендується забезпечити супровід жінки під час передпологового, пологового та післяпологового періоду довіреною особою, якщо це її бажання. Якщо перебіг пологів дозволяє, партнер або супроводжуючий зможе брати активну участь у всьому процесі за допомогою акушерки.</span>
+                <span class="es">Es recomendable facilitar el acompañamiento de la mujer durante el preparto, parto y posparto, por una persona de su confianza, si ese es su deseo. Si la evolución del parto lo permite, la pareja o acompañante podrá participar de forma activa en todo el proceso, con la ayuda de la matrona que la atiende a la mujer.</span>
+            </p>
+            <h3>
+                <span class="uk">ОСОБЛИВІ ПОТРЕБИ ЧЕРЕЗ ІНВАЛІДНІСТЬ / КУЛЬТУРНІ ТА МОВНІ ПРИЧИНИ</span>
+                <span class="es">NECESIDADES ESPECIALES POR DIFERENCIA DE CAPACIDAD / MOTIVOS CULTURALES O DE IDIOMA</span>
+            </h3>
+            <p>
+                <span class="uk">Жінка має можливість вказати будь-які особливі потреби або обставини (фізичні, культурні або мовні), які вона хотіла б, щоб були враховані під час її пологів.</span>
+                <span class="es">La mujer tiene la oportunidad de indicar cualquier necesidad o circunstancia especial (física, cultural o de idioma) que desearía que se tuviera en cuenta en el momento de su parto.</span>
+            </p>
+            <h3>
+                <span class="uk">ФІЗИЧНИЙ ПРОСТІР</span>
+                <span class="es">ESPACIO FÍSICO</span>
+            </h3>
+            <p>
+                <span class="uk">Пропозиція щодо типів пологових палат, обладнання, зручностей тощо неоднакова у всіх лікарнях. Корисно відвідати під час вагітності центр, де планується народжувати, познайомитися з фахівцями, обладнанням, дізнатися про їхні протоколи та оцінити, чи є якісь переваги або спеціальні прохання (наприклад, використання власного одягу або лікарняного).</span>
+                <span class="es">La oferta en cuanto a tipos de salas de parto, equipamiento, comodidades, etc., no es igual en todos los hospitales. Es bueno visitar durante la gestación el centro al que se tiene previsto asistir para el parto, conocer a los profesionales, las instalaciones, informarse sobre sus protocolos y valorar si se tiene alguna preferencia o se quiere hacer alguna petición especial (ej. usar ropa propia o facilitada por el hospital).</span>
+            </p>
+            <h3>
+                <span class="uk">ПРИВАТНІСТЬ</span>
+                <span class="es">INTIMIDAD</span>
+            </h3>
+            <p>
+                <span class="uk">Професіонали будуть ідентифіковані та представляться жінці в момент прийому, завжди намагаючись забезпечити приватність і залишатися на другому плані, розсіювати страхи та сумніви, надавати безпеку, детальну інформацію, дбати про фізичний та емоційний добробут, виявляти розуміння, підтримку та повагу. Все це вирішальним чином сприяє підвищенню задоволеності жінки досвідом пологів. Щоб сприяти приватності, буде уникатися присутність непотрібного персоналу, а атмосфера палати буде адаптована до індивідуальних потреб (світло, температура, музика, особисті речі). У випадку лікарень, де проходять навчання фахівці, вони завжди діятимуть під належним наглядом і проситимуть дозволу залишитися в палаті.</span>
+                <span class="es">Los profesionales irán identificados y se presentarán a la mujer en el momento de acogida procurando en todo momento intimidad y permanecer en un segundo plano, disipar miedos y dudas, infundir seguridad, proporcionar una información amplia y detallada, atender al bienestar físico y emocional, mostrar comprensión, apoyo y respeto, todo ello contribuye de manera decisiva a mejorar la satisfacción de la mujer con la experiencia del parto. Para favorecer la intimidad se evitará en todo momento la presencia de personal innecesario y se adaptará el ambiente de la habitación a las necesidades individuales (luz, temperatura, música, objetos personales). En el caso de hospitales que tienen profesionales en formación, actuarán siempre bajo la supervisión necesaria, y solicitarán permiso para permanecer en la habitación.</span>
+            </p>
+
+            <div class="doc-section-title">
+                <span class="uk">2. ПЕРІОД РОЗКРИТТЯ: ДОПОМОГА, ДОГЛЯД ТА ХАРЧУВАННЯ</span>
+                <span class="es">2. PERIODO DE DILATACIÓN: ASISTENCIA, CUIDADOS Y ALIMENTACIÓN</span>
+            </div>
+            <h3>
+                <span class="uk">МЕДИЧНИЙ ПЕРСОНАЛ</span>
+                <span class="es">PROFESIONAL ASISTENCIAL</span>
+            </h3>
+            <p>
+                <span class="uk">Наскільки це можливо, догляд здійснюватиметься одним і тим же фахівцем протягом усього процесу, за винятком випадків, коли цьому перешкоджає організація роботи.</span>
+                <span class="es">En la medida de lo posible la atención se llevará a cabo por parte del mismo profesional durante todo el proceso, salvo que la organización del trabajo lo impida.</span>
+            </p>
+            <h3>
+                <span class="uk">КЛІЗМА ТА ГОЛІННЯ</span>
+                <span class="es">ENEMA Y RASURADO</span>
+            </h3>
+            <p>
+                <span class="uk">Рутинне введення клізм до або під час пологів не рекомендується. Якщо є клінічні показання, перед введенням жінці повідомлять про причину та запитають її згоди. Гоління лобкового та промежинного волосся перед пологами не рекомендується. Якщо необхідно ушити розрив або епізіотомію, можна збрити або підстригти невелику частину волосся, якщо це необхідно для полегшення накладання швів.</span>
+                <span class="es">La administración sistemática de enemas antes o durante el parto no está aconsejada. Si hubiera alguna indicación clínica, antes de proceder a su administración, se informará del motivo a la mujer y se solicitará su consentimiento. El rasurado del vello púbico y perineal antes del parto está desaconsejado. Si hubiera que reparar un desgarro o una episiotomía, si se considerase necesario para facilitar su sutura se podría rasurar o recortar una pequeña parte del vello.</span>
+            </p>
+            <h3>
+                <span class="uk">РІДИНИ ТА РУХЛИВІСТЬ ПІД ЧАС РОЗКРИТТЯ</span>
+                <span class="es">LÍQUIDOS Y MOVILIDAD DURANTE LA DILATACIÓN</span>
+            </h3>
+            <p>
+                <span class="uk">Рекомендується пити прозорі рідини (вода, сік без м'якоті, чай, кава або ізотонічні напої). Ізотонічні напої є найбільш рекомендованими, оскільки, крім зволоження, вони забезпечують невелику кількість глюкози та запобігають кетозу. Перед вживанням будь-якої рідини або їжі слід проконсультуватися з медичним працівником. Рекомендується не лежати весь час, а рухатися, змінювати положення, шукаючи те, яке є найбільш зручним. В деяких випадках медичний працівник може порекомендувати конкретне положення, яке полегшить спуск дитини по родових шляхах.</span>
+                <span class="es">Se aconseja beber líquidos claros (agua, zumo sin pulpa, té o café o bebidas isotónicas). Las bebidas isotónicas son las más recomendables porque además de hidratar proporcionan pequeñas cantidades de glucosa y previenen la cetosis. Antes de ingerir ningún líquido o alimento, se debe consultar con el profesional sanitario. Es aconsejable no permanecer acostada todo el tiempo, es recomendable moverse, cambiar de posición buscando aquella que resulte más cómoda. En algún caso, puede que el profesional sanitario recomiende una posición concreta que facilite el descenso del bebé por el canal del parto.</span>
+            </p>
+            <h3>
+                <span class="uk">ЛІКУВАННЯ ТА УПРАВЛІННЯ БОЛЕМ</span>
+                <span class="es">TRATAMIENTO Y MANEJO DEL DOLOR</span>
+            </h3>
+            <p>
+                <span class="uk">Жінка повинна знати, що існують різні варіанти лікування болю. Спочатку можна звернутися до немедикаментозних методів (техніки релаксації, занурення в теплу воду, масаж, м'ячі, ін'єкції стерильної води в ромб Міхаеліса), а пізніше, в міру посилення болю, можна застосувати медикаментозні методи. Вагітна може обрати один або кілька методів залежно від перебігу пологів, та доступних опцій у лікарні. Акушерка та лікар поінформують жінку про доступні варіанти, їхні переваги та недоліки, щоб вона могла вирішити, що їй найкраще підходить.</span>
+                <span class="es">La mujer debe conocer que existen diferentes opciones para el manejo y tratamiento del dolor durante el parto. Se puede recurrir en un primer término, a métodos no farmacológicos de alivio del dolor (técnicas de relajación y respiración, inmersión en agua caliente, masajes, contacto físico tranquilizador, pelotas de bobath, inyecciones de agua estéril en rombo de Michaelis...) y más tarde, a medida que aumenta la intensidad del dolor se puede recurrir a métodos farmacológicos. La gestante puede elegir uno o varios métodos según la evolución del parto y dentro de las opciones disponibles. La matrona y el profesional facultativo informarán a la mujer de las distintas opciones, de sus ventajas e inconvenientes.</span>
+            </p>
+            <p>
+                <span class="uk">При нормальних пологах, не стимульованих окситоцином, зі свободою пересування, у спокійній та інтимній атмосфері, та в супроводі бажаної особи, жінка почуватиметься комфортніше та безпечніше. Це допоможе краще переносити перейми і використовувати інтервали між ними для відпочинку. Таким чином, організм виділяє власні знеболюючі речовини (ендорфіни). Тому важливо забезпечити приватність, спокійну атмосферу, без холоду та яскравого світла, застосовувати масаж, дихальні техніки, щоб уникнути страху та напруги. Все це мінімізує відчуття болю і зменшує потребу у фармакологічній аналгезії. Жінка може висловити свої побажання (наприклад, епідуральна анестезія, відсутність аналгезії тощо).</span>
+                <span class="es">En un parto normal, no inducido mediante sustancias como la oxitocina, con libertad para moverse, con un ambiente tranquilo e íntimo, y acompañada por la persona que desee la mujer, ésta se sentirá más cómoda y segura. Esto ayudará a que se soporten mejor las contracciones y así aprovechar los intervalos para descansar. De este modo el organismo segrega sus propias sustancias analgésicas (endorfinas). Es por ello que es importante proporcionar intimidad a la mujer, favorecer un ambiente tranquilo, sin frío ni luces intensas, facilitar la movilidad, aplicar masajes y utilizar técnicas de respiración para evitar el miedo y la tensión. Todas estas medidas ayudan a minimizar la sensación de dolor y disminuyen la demanda de analgesia farmacológica. La mujer puede expresar sus deseos (ej. epidural, ninguna, etc).</span>
+            </p>
+            <h3>
+                <span class="uk">ІНШІ МАТЕРІАЛИ ПІДТРИМКИ / ДОГЛЯД ТА ВТРУЧАННЯ</span>
+                <span class="es">OTRO MATERIAL DE APOYO / OTROS CUIDADOS E INTERVENCIONES</span>
+            </h3>
+            <p>
+                <span class="uk">Залежно від наявності в кожному центрі, можна використовувати допоміжні елементи, такі як м'ячі, дзеркала, мотузки, подушки тощо. У цьому плані пологів пропонується коротка інформація про деякі втручання, які використовуватимуться лише у разі наявності клінічних показань.</span>
+                <span class="es">Dependiendo de la disponibilidad de cada centro, se podrán usar elementos de apoyo como pelotas, espejos, cuerdas, cojines, etc. En este plan de parto se ofrece una información resumida sobre algunas de las intervenciones, controles o administración de medicamentos que sólo se utilizarán en caso de que exista una indicación clínica que lo justifique.</span>
+            </p>
+            <ul class="doc-list">
+                <li><span class="uk"><strong>Моніторинг плода:</strong> Серцебиття дитини контролюється (періодично або безперервно за допомогою КТГ, особливо якщо вводиться епідуральна анестезія або окситоцин).</span><span class="es"><strong>Monitorización fetal:</strong> Durante el parto se debe controlar el latido del bebé (de forma intermitente o continua con doppler/monitores si se administra epidural u oxitocina).</span></li>
+                <li><span class="uk"><strong>Вагінальні огляди:</strong> Буде проведено мінімально необхідну кількість оглядів (зазвичай кожні 4 години).</span><span class="es"><strong>Tactos vaginales:</strong> Se realizará el menor número de tactos vaginales necesario para evaluar la evolución del parto (suelen realizarse cada 4 h).</span></li>
+                <li><span class="uk"><strong>Розрив плідного міхура:</strong> Зазвичай розривається спонтанно. Штучний розрив проводиться тільки за клінічними показаннями.</span><span class="es"><strong>Rotura de la bolsa:</strong> En general se rompe espontáneamente. Existen situaciones clínicas en las que está indicada la rotura artificial.</span></li>
+                <li><span class="uk"><strong>Внутрішньовенна катетеризація:</strong> Не є необхідною, якщо не потрібно вводити ліки або епідуральну анестезію.</span><span class="es"><strong>Canalización de vía endovenosa:</strong> No suele ser necesaria salvo que se precise la administración de fármacos o analgesia epidural.</span></li>
+                <li><span class="uk"><strong>Медикаменти для прискорення пологів:</strong> При нормальних пологах рутинне введення окситоцину не рекомендується. Якщо відбувається затримка, жінку проінформують про можливості стимуляції і попросять її згоди.</span><span class="es"><strong>Administración de medicamentos para acelerar el parto:</strong> En partos vaginales normales se recomienda no realizar perfusión de oxitocina de forma rutinaria. Si hay retardo, se informará a la mujer sobre las opciones de estimulación y se procederá luego del consentimiento.</span></li>
+                <li><span class="uk"><strong>Катетеризація сечового міхура:</strong> Може знадобитися для спорожнення сечового міхура у разі затримки сечі.</span><span class="es"><strong>Sondaje vesical:</strong> Durante el trabajo de parto puede producirse una retención urinaria, y puede que sea necesario un sondaje para vaciar la vejiga.</span></li>
+            </ul>
+
+            <div class="doc-section-title">
+                <span class="uk">3. ПЕРІОД ВИГНАННЯ (НАРОДЖЕННЯ ДИТИНИ)</span>
+                <span class="es">3. PERIODO EXPULSIVO (NACIMIENTO DEL BEBE)</span>
+            </div>
+            <p>
+                <span class="uk">Медичний працівник намагатиметься, щоб розкриття та пологи проходили в одному приміщенні. Під час вигнання можна приймати різні пози (лежачи, стоячи, навпочіпки тощо). Наразі не доведено, яка поза є найбільш придатною; вибір залежить від кожної жінки.</span>
+                <span class="es">El profesional sanitario intentará que la dilatación y el parto discurran en el mismo espacio físico. Durante el expulsivo se pueden adoptar diversas posturas (acostada, de pie, en cuclillas, etc.). En la actualidad, no está demostrado cuál es la postura más adecuada; la elección depende de cada mujer.</span>
+            </p>
+            <h3>
+                <span class="uk">ПОТУГИ ТА ЕПІЗІОТОМІЯ</span>
+                <span class="es">PUJOS Y EPISIOTOMÍA</span>
+            </h3>
+            <p>
+                <span class="uk">Потуги - це мимовільні скорочення матки та сильні скорочення живота. При нормальних пологах слід тужитися, коли розкриття повне і жінка відчуває потребу це зробити. Тужитися без відчуття потреби не рекомендується. Під впливом епідуральної анестезії бажання тужитися зменшується, тому акушерка буде направляти жінку. Епізіотомія (розріз) виконується тільки в деяких ситуаціях для полегшення виходу дитини.</span>
+                <span class="es">Los pujos son contracciones involuntarias uterinas y contracciones abdominales poderosas. En un parto normal se debe empujar cuando la dilatación es completa y la mujer siente la necesidad de hacerlo. Empujar sin sentir la necesidad no es aconsejable. Bajo anestesia epidural se disminuye el deseo de empujar, por lo que los profesionales orientarán a la mujer. La episiotomía es un corte que únicamente se realiza en algunas situaciones para facilitar la salida del bebé.</span>
+            </p>
+            <h3>
+                <span class="uk">НАРОДЖЕННЯ ТА ДОГЛЯД ЗА НОВОНАРОДЖЕНИМ</span>
+                <span class="es">NACIMIENTO Y ATENCIÓN INICIAL</span>
+            </h3>
+            <p>
+                <span class="uk">Це унікальний момент, під час якого слід забезпечити перший контакт дитини з матір'ю. Слід приглушити світло та шум. Щоб забезпечити безперервний контакт матері з дитиною, нетермінові процедури (зважування, вимірювання) будуть відкладені на перші дві години після народження. Відразу після народження дитину (вологу) кладуть на живіт матері, щоб вона поповзла до грудей. Медичний працівник буде здійснювати контроль, поки дитина знаходиться на грудях матері. Якщо потрібна аспірація секрету, матір буде проінформовано.</span>
+                <span class="es">Es un momento único, en el que se debe procurar que el primer contacto del bebé sea con la madre. Se deben atenuar las luces y ruidos. Para permitir el contacto continuo e ininterrumpido de la madre con su hijo/a, se deben posponer las actuaciones no urgentes (peso, talla) en las dos primeras horas. Nada más nacer se coloca al bebé sobre el abdomen de la madre, dejando las manos húmedas para que repte hacia el pecho. El profesional realizará los controles con el bebé sobre el pecho. Si se requiere aspiración de secreciones, se informará a la madre.</span>
+            </p>
+            <h3>
+                <span class="uk">КОНТАКТ ШКІРА ДО ШКІРИ ТА ПЕРЕРІЗАННЯ ПУПОВИНИ</span>
+                <span class="es">CONTACTO PIEL CON PIEL Y CORTE DEL CORDÓN</span>
+            </h3>
+            <p>
+                <span class="uk">Негайний контакт шкіра до шкіри рекомендується протягом перших двох годин. Пуповину перетискають принаймні через дві хвилини після народження (або коли вона перестане пульсувати), що дозволяє дитині більш поступово перейти до зовнішнього середовища і збільшує її запаси заліза. Якщо обставини дозволяють, пуповину може перерізати сама мати, її партнер або супроводжуючий.</span>
+                <span class="es">El contacto piel con piel inmediato tras el parto es recomendable durante las dos primeras horas. El cordón umbilical se pinza transcurridos al menos dos minutos tras el nacimiento (o cuando ha dejado de latir), lo que permite una transición más paulatina y mejora los depósitos de hierro. Si las circunstancias lo permiten, puede cortar el cordón la propia madre, su pareja o acompañante.</span>
+            </p>
+            <h3>
+                <span class="uk">ГРУДНЕ ВИГОДОВУВАННЯ</span>
+                <span class="es">LACTANCIA MATERNA</span>
+            </h3>
+            <p>
+                <span class="uk">Грудне вигодовування забезпечує ідеальну їжу для здорового росту дитини. ВОЗ рекомендує виключно грудне вигодовування протягом перших шести місяців. Його можна практикувати відразу після народження, дозволяючи дитині спонтанно смоктати. Поки лактація не встановлена, не рекомендується пропонувати пустушки та соски. Немовлята, які перебувають на грудному вигодовуванні, не потребують сироваток або дитячих сумішей. Якщо необхідна інша рідина, батьків проінформують. У разі штучного вигодовування медичний працівник навчить батьків готувати суміш; при цьому також рекомендується контакт шкіра до шкіри.</span>
+                <span class="es">La lactancia natural proporciona un alimento ideal para el crecimiento sano de los lactantes. La OMS recomienda leche materna exclusiva los seis primeros meses. Puede practicarse desde el nacimiento, dejando que comience a mamar de forma espontánea. Mientras no esté bien establecida, se desaconseja ofrecer chupete y tetinas. Los bebés alimentados a pecho no precisan sueros ni biberones de leche de fórmula. Si fuera necesario, se informará a los padres. En caso de decidir alimentación artificial, el profesional instruirá a los padres; se aconseja seguir practicando el contacto piel con piel.</span>
+            </p>
+
+            <div class="doc-section-title">
+                <span class="uk">4. ВИДІЛЕННЯ ПЛАЦЕНТИ</span>
+                <span class="es">4. ALUMBRAMIENTO DE LA PLACENTA</span>
+            </div>
+            <p>
+                <span class="uk">Поточні рекомендації клінічних настанов радять інформувати про те, що активне ведення третього періоду пологів скорочує його тривалість, зменшує ризик післяпологової кровотечі та потребу в терапевтичному окситоцині. Проте жінка повинна знати, що спонтанне або фізіологічне виділення плаценти також є можливим варіантом, хоча він не запобігає післяпологовій кровотечі.</span>
+                <span class="es">Las recomendaciones actuales de las guías de práctica clínica aconsejan informar de que el manejo activo de la tercera etapa del parto acorta su duración, disminuye el riesgo de hemorragia posparto y la necesidad de oxitocina terapéutica. No obstante, la mujer debe saber que el alumbramiento espontáneo o fisiológico es también una opción que no previene de la hemorragia postparto.</span>
+            </p>
+
+            <div class="doc-section-title">
+                <span class="uk">5. ПІСЛЯПОЛОГОВИЙ ПЕРІОД У ЛІКАРНІ ТА ДОГЛЯД ЗА НОВОНАРОДЖЕНИМ</span>
+                <span class="es">5. PUERPERIO HOSPITALARIO Y CUIDADO AL RECIÉN NACIDO</span>
+            </div>
+            <p>
+                <span class="uk">Новонароджений залишиться разом зі своєю матір'ю відразу після народження; рутинне розлучення не виправдане і здійснюватиметься лише з обґрунтованих клінічних причин. Переведення до пологового відділення здійснюватиметься в одному ліжку з матір'ю, підтримуючи контакт шкіра до шкіри. У пологах без ускладнень мати і дитина завжди перебуватимуть в одній палаті. Спільний сон (colecho) під час госпіталізації (перебування на одній поверхні) полегшує налагодження грудного вигодовування. Приставні ліжечка (sidecar) пропонують безпечну можливість для спільного сну. Якщо немовля необхідно госпіталізувати, батькам повідомлять, що контакт шкіра до шкіри приносить користь їм обом.</span>
+                <span class="es">El bebé recién nacido/a permanecerá junto a su madre nada más nacer; no está justificado separarlos de forma rutinaria y sólo se realizará por motivos clínicos justificados. El traslado a la planta de maternidad se realizará en la misma cama de la madre en contacto piel con piel. En los partos sin complicaciones, madre y bebé compartirán siempre la misma habitación. El colecho en la maternidad (compartir superficie continua) facilita la instauración de la lactancia. Las cunas tipo sidecar ofrecen una posibilidad segura para el colecho. En caso de ingreso del neonato, se informará a los padres de que el contacto piel con piel ha demostrado beneficios para ambos.</span>
+            </p>
+            <h3>
+                <span class="uk">ВВЕДЕННЯ ВІТАМІНУ К ТА ОЧНИХ КРАПЕЛЬ</span>
+                <span class="es">VITAMINA K Y COLIRIO</span>
+            </h3>
+            <p>
+                <span class="uk">Введення вітаміну К, очних крапель, зважування або вимірювання зросту будуть проведені після перших двох годин безперервного контакту шкіра до шкіри. Усім новонародженим буде введено: очні краплі або антибіотичну мазь в одній дозі для запобігання важких очних інфекцій, та вітамін К для профілактики кровотеч (найбільш рекомендовано - внутрішньом'язово). Існує альтернатива перорального прийому вітаміну К, але в цьому випадку дуже важливим є суворе дотримання батьками графіка прийому.</span>
+                <span class="es">La administración de la vitamina K, colirio, pesarle o tallarle, se harán pasadas las dos primeras horas de contacto piel con piel continuo. Se procederá a la administración a todos los recién nacidos de: Colirio o pomada antibiótica oftálmica en una sola dosis para prevenir infecciones severas, y la vitamina K para la prevención de hemorragias (el método más recomendado es la vía intramuscular). Existe la alternativa de la administración vía oral de la vitamina K, en este caso es muy importante el cumplimiento estricto de la pauta de administración por parte de los progenitores.</span>
+            </p>
+            <h3>
+                <span class="uk">ГІГІЄНА НОВОНАРОДЖЕНОГО</span>
+                <span class="es">HIGIENE DEL RECIÉN NACIDO</span>
+            </h3>
+            <p>
+                <span class="uk">Не рекомендується купати новонародженого в перші години життя, це можна відкласти до другого дня. Момент першого купання є особистим рішенням. Персонал пологового відділення допоможе батькам набути необхідних навичок.</span>
+                <span class="es">No se aconseja bañar al recién nacido en las primeras horas de vida, pudiendo retrasarse hasta el segundo día o más. El momento de hacerlo por primera vez es una decisión personal. El profesional de la planta le ayudará a adquirir las habilidades necesarias.</span>
+            </p>
+
+            <div class="doc-section-title">
+                <span class="uk">6. ІНСТРУМЕНТАЛЬНІ ПОЛОГИ АБО КЕСАРІВ РОЗТИН</span>
+                <span class="es">6. PARTO INSTRUMENTAL O CESÁREA</span>
+            </div>
+            <p>
+                <span class="uk">У разі необхідності будь-якого з цих втручань (щипці, вакуум, кесарів розтин), як і при природних пологах, сприятимуть постійному супроводу, приватності та негайному контакту шкіра до шкіри після народження.</span>
+                <span class="es">En caso de que fuese necesaria alguna de estas intervenciones se promoverá, al igual que en el parto eutócico, el acompañamiento continuado, la intimidad, y el contacto inmediato piel con piel tras el nacimiento.</span>
+            </p>
+
+            <div class="doc-section-title">
+                <span class="uk">7. СПОСТЕРЕЖЕННЯ ТА ІНШІ АСПЕКТИ</span>
+                <span class="es">7. OBSERVACIONES Y OTROS ASPECTOS</span>
+            </div>
+            <p>
+                <span class="uk">Цей документ має на меті надати вам базову інформацію про різні моменти, ситуації та процедури, які зазвичай виникають під час пологів. Коли існують різні однаково безпечні та ефективні варіанти, пропонується можливість вибору, але у випадку, коли практика не рекомендується, такий варіант не пропонується. Необхідність інформованої згоди встановлена чинним законодавством про автономію пацієнта та охорону здоров'я Галісії.</span>
+                <span class="es">Con este documento se intenta ofrecerle una información básica sobre los diferentes momentos, situaciones y procedimientos que suelen presentarse a lo largo del parto y nacimiento. Cuando existen diferentes opciones igualmente seguras y eficaces, se ofrece la posibilidad de elección, pero en el caso de que una práctica esté desaconsejada no se ofrece esa opción. En cuanto a la necesidad o no de consentimiento informado, está establecida en las Leyes de autonomía del paciente y de salud de Galicia.</span>
+            </p>
+
+            <hr style="margin: 50px 0; border: 2px solid #3498db;">
+
+            <h2 style="text-align: center; border-bottom: none; margin-top: 0;">
+                <span class="uk">📝 АРКУШ РЕЄСТРАЦІЇ ПЛАНУ ПОЛОГІВ (ДЛЯ ЛІКАРНІ)</span>
+                <span class="es">📝 HOJA RESUMEN DE REGISTRO HOSPITALARIA</span>
+            </h2>
+            <p style="text-align:center; font-style: italic; font-size: 0.9em; margin-bottom: 30px;">
+                <span class="uk">(Комп'ютеризовано як шаблон в системі IANUS. Публікується як у сфері первинної медико-санітарної допомоги, так і в лікарнях)</span>
+                <span class="es">(Informatizada como plantilla en IANUS. Se publicará tanto en el ámbito de Atención Primaria como Atención Hospitalaria)</span>
+            </p>
+
+            <div class="form-grid">
+                <div class="form-section">
+                    <h3>
+                        <span class="uk">1. Супровід та Мультикультуралізм</span>
+                        <span class="es">1. Acompañamiento e Inmigración</span>
+                    </h3>
+                    <label style="display:block; margin-bottom: 5px;">
+                        <span class="uk">Бажає, щоб її супроводжував/ла:</span>
+                        <span class="es">Desea estar acompañada por:</span>
+                    </label>
+                    <input type="text" class="text-input" placeholder="...">
+
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="part-pareja">
+                        <label for="part-pareja">
+                            <span class="uk">Бажає участі партнера</span>
+                            <span class="es">Desea su participación (pareja)</span>
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="nopart-pareja">
+                        <label for="nopart-pareja">
+                            <span class="uk">НЕ бажає участі партнера</span>
+                            <span class="es">No desea participación</span>
+                        </label>
+                    </div>
+
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+
+                    <label style="display:block; margin-bottom: 5px;">
+                        <span class="uk">Особливі потреби при інвалідності:</span>
+                        <span class="es">Necesidades específicas en caso de discapacidad:</span>
+                    </label>
+                    <input type="text" class="text-input" placeholder="...">
+
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+
+                    <label style="display:block; margin-bottom: 5px;">
+                        <span class="uk">Основна мова / Інші мови:</span>
+                        <span class="es">Idioma principal / Otros idiomas:</span>
+                    </label>
+                    <input type="text" class="text-input" placeholder="...">
+
+                    <div class="checkbox-group" style="margin-top: 10px;">
+                        <input type="checkbox" id="traductor">
+                        <label for="traductor">
+                            <span class="uk">Потребує перекладача?</span>
+                            <span class="es">¿Necesita traducción?</span>
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="aporta-traductor">
+                        <label for="aporta-traductor">
+                            <span class="uk">Надає власного перекладача?</span>
+                            <span class="es">¿Aporta traductor/a?</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>
+                        <span class="uk">2. Увага під час пологів</span>
+                        <span class="es">2. Atención al Parto/Nacimiento</span>
+                    </h3>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="ropa-propia">
+                        <label for="ropa-propia">
+                            <span class="uk">Бажає використовувати власний одяг</span>
+                            <span class="es">Desea usar su propia ropa</span>
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="ropa-hospital">
+                        <label for="ropa-hospital">
+                            <span class="uk">Бажає використовувати лікарняний одяг</span>
+                            <span class="es">Desea usar ropa del hospital</span>
+                        </label>
+                    </div>
+
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="no-iv">
+                        <label for="no-iv">
+                            <span class="uk">Не бажає рутинної внутрішньовенної катетеризації (IV)</span>
+                            <span class="es">No desea canalización IV rutinaria</span>
+                        </label>
+                    </div>
+
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+
+                    <label style="display:block; margin-bottom: 5px; font-weight: bold;">
+                        <span class="uk">Переваги щодо місця та пози:</span>
+                        <span class="es">Preferencias del lugar y posición durante el parto:</span>
+                    </label>
+                    <input type="text" class="text-input" placeholder="...">
+
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+
+                    <label style="display:block; margin-bottom: 5px; font-weight: bold;">
+                        <span class="uk">Використання допоміжних матеріалів:</span>
+                        <span class="es">Uso de material de apoyo para el parto:</span>
+                    </label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="mat-centro">
+                        <label for="mat-centro">
+                            <span class="uk">З лікарні</span>
+                            <span class="es">Del centro</span>
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="mat-propio">
+                        <label for="mat-propio">
+                            <span class="uk">Власні (вказати)</span>
+                            <span class="es">Propio (especificar)</span>
+                        </label>
+                    </div>
+
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+
+                    <label style="display:block; margin-bottom: 5px; font-weight: bold;">
+                        <span class="uk">Знеболення:</span>
+                        <span class="es">Analgesia:</span>
+                    </label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="analgesia-no">
+                        <label for="analgesia-no">
+                            <span class="uk">Не бажає медикаментозного знеболення</span>
+                            <span class="es">No desea analgesia farmacológica</span>
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="analgesia-epi">
+                        <label for="analgesia-epi">
+                            <span class="uk">Бажає епідуральну анестезію</span>
+                            <span class="es">Desea analgesia epidural</span>
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="analgesia-otras">
+                        <label for="analgesia-otras">
+                            <span class="uk">Інші види знеболення</span>
+                            <span class="es">Desea otros tipos de analgesia</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>
+                        <span class="uk">3. Догляд за новонародженим</span>
+                        <span class="es">3. Atención al Recién Nacido</span>
+                    </h3>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="corte-pareja">
+                        <label for="corte-pareja">
+                            <span class="uk">Бажає, щоб пуповину перерізав партнер</span>
+                            <span class="es">Desea que su pareja corte el cordón</span>
+                        </label>
+                    </div>
+
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+
+                    <label style="display:block; margin-bottom: 5px; font-weight: bold;">
+                        <span class="uk">Профілактика:</span>
+                        <span class="es">Profilaxis:</span>
+                    </label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="vitk-im">
+                        <label for="vitk-im">
+                            <span class="uk">Вітамін К внутрішньом'язово (IM)</span>
+                            <span class="es">Vitamina K IM</span>
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="vitk-oral">
+                        <label for="vitk-oral">
+                            <span class="uk">Вітамін К перорально</span>
+                            <span class="es">Vitamina K oral</span>
+                        </label>
+                    </div>
+
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+
+                    <label style="display:block; margin-bottom: 5px; font-weight: bold;">
+                        <span class="uk">Вигодовування:</span>
+                        <span class="es">Alimentación lactante:</span>
+                    </label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="lactancia-natural">
+                        <label for="lactancia-natural">
+                            <span class="uk">Бажає грудне вигодовування</span>
+                            <span class="es">Desea lactancia natural</span>
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="lactancia-artificial">
+                        <label for="lactancia-artificial">
+                            <span class="uk">Бажає штучне вигодовування</span>
+                            <span class="es">Desea alimentación artificial</span>
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="lactancia-apoyo">
+                        <label for="lactancia-apoyo">
+                            <span class="uk">Бажає зв'язатися з групами підтримки ГВ</span>
+                            <span class="es">Desea contacto con grupos de apoyo LM</span>
+                        </label>
+                    </div>
+
+                    <hr style="border: 1px solid #eee; margin: 15px 0;">
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cuidados-madre">
+                        <label for="cuidados-madre">
+                            <span class="uk">Бажає самостійно здійснювати догляд та гігієну</span>
+                            <span class="es">Desea realizar cuidados e higiene</span>
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cuidados-pareja">
+                        <label for="cuidados-pareja">
+                            <span class="uk">Бажає співпраці свого партнера</span>
+                            <span class="es">Desea la colaboración de su pareja</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>
+                        <span class="uk">4. Спостереження</span>
+                        <span class="es">4. Observaciones</span>
+                    </h3>
+                    <label style="display:block; margin-bottom: 5px;">
+                        <span class="uk">Переваги щодо контакту шкіра до шкіри та участі партнера:</span>
+                        <span class="es">Preferencias sobre el contacto piel con piel y participación del acompañante:</span>
+                    </label>
+                    <textarea class="text-input" rows="4" placeholder="..."></textarea>
+
+                    <label style="display:block; margin-bottom: 5px; margin-top: 15px;">
+                        <span class="uk">Інші спостереження:</span>
+                        <span class="es">Otras observaciones:</span>
+                    </label>
+                    <textarea class="text-input" rows="4" placeholder="..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sources-box">
+        <h3>
+            <span class="uk">Джерела даних</span>
+            <span class="es">Fuentes de los datos</span>
+        </h3>
+        <ul class="sources-list">
+            <li>
+                <span class="uk"><strong>Всесвітня організація охорони здоров'я (ВООЗ):</strong> Дані щодо глобальної материнської смертності та ризиків за типом розродження.</span>
+                <span class="es"><strong>Organización Mundial de la Salud (OMS):</strong> Datos sobre mortalidad materna global y riesgos por tipo de parto.</span>
+            </li>
+            <li>
+                <span class="uk"><strong>SERGAS (Servizo Galego de Saúde):</strong> "Plan de Parto y Nacimiento". Xunta de Galicia. Офіційний документ для лікарень.</span>
+                <span class="es"><strong>SERGAS (Servizo Galego de Saúde):</strong> "Plan de Parto y Nacimiento". Xunta de Galicia. Documento oficial hospitalario.</span>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        function setLanguage(lang) {
+            if (lang === 'uk') {
+                document.body.classList.add('lang-uk');
+                document.body.classList.remove('lang-es');
+                document.getElementById('btn-uk').classList.add('active');
+                document.getElementById('btn-es').classList.remove('active');
+                document.documentElement.lang = 'uk';
+            } else {
+                document.body.classList.add('lang-es');
+                document.body.classList.remove('lang-uk');
+                document.getElementById('btn-es').classList.add('active');
+                document.getElementById('btn-uk').classList.remove('active');
+                document.documentElement.lang = 'es';
+            }
+        }
+
+        function switchTab(evt, tabId) {
+            var tabContents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            var tabBtns = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("active");
+            }
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
